@@ -1,0 +1,161 @@
+===============================================
+HOTEL BOOKING API - SUPPLIER INTEGRATION QUICK REFERENCE
+===============================================
+
+BEST FREE SUPPLIERS TO START WITH:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. AGODA (Recommended for beginners)
+   - Commission: 3-25%
+   - Cost: FREE to join
+   - Integration: Easy API
+   - Website: https://www.agodapartnercentral.com
+
+2. BOOKING.COM
+   - Commission: Variable (3-20%)
+   - Cost: FREE to join
+   - Integration: REST API
+   - Website: https://affiliate.booking.com
+
+3. EXPEDIA
+   - Commission: 5-20%
+   - Cost: FREE to join
+   - Integration: API + XML feeds
+   - Website: https://www.expediapartnercentral.com
+
+===============================================
+COMMISSION CALCULATION FORMULA
+===============================================
+
+BASIC:
+    Commission = Room Price × (Percentage / 100)
+    Example: $500 room × 15% = $75
+
+TIERED MODEL:
+    0-99 bookings   → 10% commission
+    100-499         → 12% commission
+    500-999         → 15% commission
+    1000+           → 20% commission
+
+===============================================
+DATABASE CHANGES NEEDED
+===============================================
+
+1. CREATE Suppliers TABLE:
+   - Id (int, PK)
+   - Name (string)
+   - ApiKey (string, encrypted)
+   - CommissionPercent (decimal)
+   - ApiEndpoint (string)
+   - IsActive (bool)
+
+2. UPDATE Hotels TABLE:
+   - Add SupplierId (FK to Suppliers)
+   - Add ExternalHotelId (supplier's ID)
+   - Add ExternalUrl (link to supplier)
+
+3. UPDATE Bookings TABLE:
+   - Add Commission (decimal) - calculated earnings
+   - Add SupplierId (FK to Suppliers)
+
+===============================================
+DIRECTORY STRUCTURE TO CREATE
+===============================================
+
+Modules/Supplier/
+├── Models/
+│   ├── SupplierEntity.cs
+│   └── DTOs/
+│       ├── SupplierDto.cs
+│       └── SupplierCreateDto.cs
+├── Services/
+│   ├── ISupplierService.cs
+│   ├── SupplierService.cs
+│   ├── ICommissionService.cs
+│   └── CommissionService.cs
+├── Api/
+│   └── SuppliersController.cs
+├── Data/
+│   └── Repositories/
+│       ├── ISupplierRepository.cs
+│       └── SupplierRepository.cs
+└── Configurations/
+    └── SupplierConfiguration.cs
+
+===============================================
+IMPLEMENTATION CHECKLIST
+===============================================
+
+☐ Create database migration for Supplier table
+☐ Add SupplierId to Hotel entity
+☐ Add Commission to Booking entity
+☐ Create SupplierEntity.cs
+☐ Create ICommissionService & CommissionService.cs
+☐ Create ISupplierService & SupplierService.cs
+☐ Create ISupplierRepository & SupplierRepository.cs
+☐ Create SuppliersController
+☐ Update BookingService to calculate commission
+☐ Update Program.cs with dependency injection
+☐ Create seed data with sample suppliers
+☐ Test commission calculation
+☐ Deploy migration to database
+☐ Create commission reports/dashboard
+☐ Set up monitoring and logging
+
+===============================================
+ESTIMATED COMMISSION EARNINGS
+===============================================
+
+Low Volume (100 bookings/month):
+- Avg room price: $200
+- Commission rate: 10%
+- Monthly earnings: ~$2,000
+
+Medium Volume (500 bookings/month):
+- Avg room price: $200
+- Commission rate: 12%
+- Monthly earnings: ~$12,000
+
+High Volume (1000+ bookings/month):
+- Avg room price: $200
+- Commission rate: 15-20%
+- Monthly earnings: ~$30,000 - $40,000
+
+===============================================
+KEY SECURITY POINTS
+===============================================
+
+✓ Store API keys in Azure Key Vault or environment variables
+✓ Never commit API keys to git repository
+✓ Encrypt sensitive data in database
+✓ Use HTTPS for all API calls
+✓ Validate supplier responses before storing
+✓ Log all API failures for debugging
+✓ Implement rate limiting on supplier APIs
+✓ Use dependency injection for testability
+
+===============================================
+HELPFUL RESOURCES
+===============================================
+
+Agoda API Docs: https://agodapartnercentral.com/api
+Booking.com API: https://developers.booking.com
+Expedia API: https://developer.expediagroup.com
+RapidAPI Hotel APIs: https://rapidapi.com/search/hotel
+Amadeus Developer: https://developers.amadeus.com
+
+===============================================
+NEXT STEPS
+===============================================
+
+1. Choose your primary supplier (start with Agoda)
+2. Sign up for API access
+3. Get API key and endpoint URL
+4. Create the Supplier module
+5. Build CommissionService
+6. Update your Booking flow
+7. Test with sample data
+8. Deploy to production
+
+For detailed implementation, see: SUPPLIER_INTEGRATION_GUIDE.md
+
+===============================================
